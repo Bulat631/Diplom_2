@@ -16,10 +16,3 @@ def setup_unique_user():
 
     delete_user(user_data["email"], user_data["password"])
 
-@pytest.fixture
-def login_user():
-    def login(user_data):
-        response = requests.post(Urls.LOGIN_USER, json=user_data)
-        return response
-    
-    return login
